@@ -310,6 +310,18 @@ input {
   color: var(--text);
 }
 
+.input-box.state-weak {
+  border-bottom-color: var(--danger);
+}
+
+.input-box.state-medium {
+  border-bottom-color: var(--warning);
+}
+
+.input-box.state-strong {
+  border-bottom-color: var(--success);
+}
+
 .input-box .icon {
   position: absolute;
   right: 0;
