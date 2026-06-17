@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}CryptographyDB | Help{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block content %}
+  <main class="page-shell">
+    <section class="content-panel readable-panel">
+      <p class="eyebrow">Password guidance</p>
+      <h1>Password Strength Criteria</h1>
+      <div class="text-columns">
+        <div>
+          <h2>Weak Passwords</h2>
+          <ul>
+            <li>Shorter than 8 characters.</li>
+            <li>Use common words or simple sequences such as "123456".</li>
+            <li>Lack character variety and are easier to guess.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Medium Passwords</h2>
+          <ul>
+            <li>Usually 8-11 characters long.</li>
+            <li>Include some mix of letters and numbers.</li>
+            <li>Still need stronger length and symbols for this app.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Strong Passwords</h2>
+          <ul>
+            <li>At least 12 characters long.</li>
+            <li>Include lowercase, uppercase, digit, and symbol characters.</li>
+            <li>Avoid personal information and common phrases.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

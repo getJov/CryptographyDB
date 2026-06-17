@@ -1,114 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>IT 412 | Home Page</title>
-    <link rel="stylesheet" href="../static/css/index.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="icon" href="../static/assets/images/codepen-logo-24.png" type="image/png"> 
-</head>
-<body>
-    <!-- NAVBAR CREATION -->
-   <header class="header">
-    <nav class="navbar">
-      <a href="{{ url_for('home') }}" 
-         class="{{ 'active' if request.endpoint == 'home' else '' }}">Home</a>
-      <a href="{{ url_for('about') }}" 
-         class="{{ 'active' if request.endpoint == 'about' else '' }}">About</a>
-      <a href="{{ url_for('members') }}" 
-         class="{{ 'active' if request.endpoint == 'members' else '' }}">Members</a>
-      <a href="{{ url_for('help') }}" 
-         class="{{ 'active' if request.endpoint == 'help' else '' }}">Help</a>
-    </nav>
-    
+{% extends "base.html" %}
 
-    <div class="user-account" id="user-account">
-        <h2>{{ username }}</h2>
-        <i class='bx bxs-user-circle' style='color:#ffffff'></i>
-        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
-    </div>
+{% block title %}CryptographyDB | Home{% endblock %}
+{% block body_class %}app-page{% endblock %}
 
-   </header>
-    <!-- LOGIN FORM CREATION -->
-    <div class="background"></div>
-    <div class="container">
-        <div class="item">
-            <h2 class="logo"><i class='bx bxl-codepen bx-spin bx-rotate-90' style='color:#ffffff'></i>&nbsp;CryptographyDB</h2>
-            <!-- Display current user's password hash proof here -->
-            <div class="table-container">
-              <table class="user-table" >
-                  <thead>
-                      <tr>
-                          <th>Username</th>
-                          <th>Email</th>
-                          <th>Stored Password Hash</th>
-                          <th>Pepper Applied</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr>
-                          <td>{{ current_user['username'] }}</td>
-                          <td>{{ current_user['email'] }}</td>
-                          <td>{{ current_user['password'] }}</td>
-                          <td>Yes — hidden pepper</td>
-                      </tr>
-                  </tbody>
-              </table>
-             
-            </div>
+{% block content %}
+  <main class="page-shell">
+    <section class="dashboard-grid">
+      <article class="content-panel proof-panel">
+        <p class="eyebrow">Current account</p>
+        <h1>Password Hash Proof</h1>
+        <p>
+          This hash was generated from your password after the hidden pepper was applied.
+          The pepper value is never shown.
+        </p>
+        <div class="table-container">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Stored Password Hash</th>
+                <th>Pepper Applied</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ current_user["username"] }}</td>
+                <td>{{ current_user["email"] }}</td>
+                <td><code>{{ current_user["password"] }}</code></td>
+                <td>Yes - hidden</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="login-section">
-            <div class="form-box login">
-                <form method="POST" action="/registerFromHomepage">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-                    <h2>Register</h2>
-                    {% with messages = get_flashed_messages(category_filter=["success-reg"]) %}
-                      {% if messages %}
-                        <p class="flash-message-reg">{{ messages[0] }}</p>
-                      {% endif %}
-                    {% endwith %}
-                    {% with messages = get_flashed_messages(category_filter=["register_error"]) %}
-                      {% if messages %}
-                        <p class="flash-message">{{ messages[0] }}</p>
-                      {% endif %}
-                    {% endwith %}
-          
-                    <div class="input-box">
-                      <span class="icon"><i class="bx bxs-user"></i></span>
-                      <input type="text" name="username" required />
-                      <label>Username</label>
-                    </div>
-                    <div class="input-box">
-                      <span class="icon"><i class="bx bxs-envelope"></i></span>
-                      <input type="email" name="email" required />
-                      <label>Email</label>
-                    </div>
-                    <div class="input-box">
-                      <span class="icon toggle-password showHide" data-target="register-password">
-                        <i class='bx bxs-show'></i>
-                      </span>
-                      <input type="password" id="register-password" name="password" required />
-                      <label>Password</label>
-                      <p id="password-strength" class="strength-message"></p>
-                    </div>
-          
-                    <div class="input-box">
-                      <span class="icon toggle-password showHide" data-target="confirm-password">
-                        <i class='bx bxs-show'></i>
-                      </span>
-                      <input type="password" id="confirm-password" name="confirm_password" required />
-                      <label>Confirm Password</label>
-                      <p id="confirm-message" class="confirm-message"></p>
-                    </div>
-          
-                    <button class="btn" name="register">Register</button>
-                    
-                  </form>
-            </div>
-      
-        </div>
-    </div>
-    
-    <script src="../static/js/home.js"></script>
-</body>
+      </article>
 
-</html>
+      <aside class="content-panel form-panel">
+        <form method="POST" action="{{ url_for('registerFromHomepage') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <h2>Register Demo User</h2>
+          {% with messages = get_flashed_messages(category_filter=["success-reg"]) %}
+            {% if messages %}
+              <p class="flash-message-reg">{{ messages[0] }}</p>
+            {% endif %}
+          {% endwith %}
+          {% with messages = get_flashed_messages(category_filter=["register_error"]) %}
+            {% if messages %}
+              <p class="flash-message">{{ messages[0] }}</p>
+            {% endif %}
+          {% endwith %}
+          <div class="input-box">
+            <span class="icon"><i class="bx bxs-user" aria-hidden="true"></i></span>
+            <input type="text" name="username" autocomplete="username" required />
+            <label>Username</label>
+          </div>
+          <div class="input-box">
+            <span class="icon"><i class="bx bxs-envelope" aria-hidden="true"></i></span>
+            <input type="email" name="email" autocomplete="email" required />
+            <label>Email</label>
+          </div>
+          <div class="input-box">
+            <button class="icon toggle-password showHide" type="button" data-target="register-password" aria-label="Show password">
+              <i class="bx bxs-show" aria-hidden="true"></i>
+            </button>
+            <input type="password" id="register-password" name="password" autocomplete="new-password" required />
+            <label>Password</label>
+          </div>
+          <p id="password-strength" class="strength-message" aria-live="polite"></p>
+          <div class="input-box">
+            <button class="icon toggle-password showHide" type="button" data-target="confirm-password" aria-label="Show password">
+              <i class="bx bxs-show" aria-hidden="true"></i>
+            </button>
+            <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required />
+            <label>Confirm Password</label>
+          </div>
+          <p id="confirm-message" class="confirm-message" aria-live="polite"></p>
+          <button class="btn" name="register" type="submit">Register</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

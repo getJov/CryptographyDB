@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}CryptographyDB{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='assets/images/codepen-logo-24.png') }}" type="image/png" />
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <div class="background" aria-hidden="true"></div>
+
+    {% if username is defined %}
+      <header class="header">
+        <a class="brand" href="{{ url_for('home') }}">
+          <i class="bx bxl-codepen bx-rotate-90" aria-hidden="true"></i>
+          <span>CryptographyDB</span>
+        </a>
+        <nav class="navbar" aria-label="Primary navigation">
+          <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">Home</a>
+          <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' else '' }}">About</a>
+          <a href="{{ url_for('members') }}" class="{{ 'active' if request.endpoint == 'members' else '' }}">Members</a>
+          <a href="{{ url_for('help') }}" class="{{ 'active' if request.endpoint == 'help' else '' }}">Help</a>
+        </nav>
+        <div class="user-account">
+          <i class="bx bxs-user-circle" aria-hidden="true"></i>
+          <span class="user-name">{{ username }}</span>
+          <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+      </header>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

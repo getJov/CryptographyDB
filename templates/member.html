@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}CryptographyDB | Members{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block content %}
+  <main class="page-shell">
+    <section class="content-panel readable-panel">
+      <p class="eyebrow">Project members</p>
+      <h1>Members</h1>
+      <div class="profile-row">
+        <article class="profile">
+          <img src="{{ url_for('static', filename='assets/images/jovani.jpg') }}" alt="Jovanie B. Getalla" class="profile-image" />
+          <h2 class="profile-name">Jovanie B. Getalla</h2>
+          <p class="profile-description">Developer focused on web application implementation.</p>
+          <div class="contact-links">
+            <a href="#" aria-label="Facebook"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Email"><i class="bx bxl-gmail" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="profile">
+          <img src="{{ url_for('static', filename='assets/images/eve.jpg') }}" alt="Eve Zaiyeh E. Famor" class="profile-image" />
+          <h2 class="profile-name">Eve Zaiyeh E. Famor</h2>
+          <p class="profile-description">Designer focused on interface clarity and user experience.</p>
+          <div class="contact-links">
+            <a href="#" aria-label="Facebook"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Email"><i class="bx bxl-gmail" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+{% endblock %}

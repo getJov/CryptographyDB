@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}CryptographyDB | About{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block content %}
+  <main class="page-shell">
+    <section class="content-panel readable-panel">
+      <p class="eyebrow">About this project</p>
+      <h1>User Authentication with Hashing, Salting, and Peppering</h1>
+      <p>
+        This Flask application demonstrates password handling with hashing, automatic salts,
+        and an application-level pepper kept outside source control.
+      </p>
+      <div class="text-columns">
+        <div>
+          <h2>Key Concepts</h2>
+          <ul>
+            <li><strong>Hashing:</strong> transforms passwords into one-way stored values.</li>
+            <li><strong>Salting:</strong> adds a unique random value so identical passwords hash differently.</li>
+            <li><strong>Peppering:</strong> adds a hidden application secret before hashing.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Implementation</h2>
+          <ul>
+            <li>Password rules require at least 12 characters with lowercase, uppercase, digit, and symbol classes.</li>
+            <li>The pepper is loaded from environment configuration, not committed source.</li>
+            <li>The app shows only the current user's stored hash as proof, never the pepper value.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
