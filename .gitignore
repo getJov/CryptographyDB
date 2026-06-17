@@ -24,3 +24,5 @@ instance/
 
 .vscode/
 .idea/
+
+AGENTS.md
