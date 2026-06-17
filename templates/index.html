@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>IT 412 | Welcome Page</title>
+  <link rel="stylesheet" href="../static/css/index.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="icon" href="../static/assets/images/codepen-logo-24.png" type="image/png">
+</head>
+
+<body>
+  <!-- LOGIN FORM CREATION -->
+  <div class="background"></div>
+  <div class="container">
+    <div class="item">
+      <h2 class="logo">
+        <i class="bx bxl-codepen bx-spin bx-rotate-90"></i>&nbsp;IT 412
+      </h2>
+      <div class="text-item">
+        <h2>
+          Welcome to, <br /><br /><span>
+            Information Assurance and Security 2
+          </span>
+        </h2>
+        <p>Implementing Hash, Salt, and Pepper on Login and Register page.</p>
+        <div class="social-icon">
+          <a href="#"><i class="bx bxl-facebook"></i></a>
+          <a href="#"><i class="bx bxl-twitter"></i></a>
+          <a href="#"><i class="bx bxl-youtube"></i></a>
+          <a href="#"><i class="bx bxl-instagram"></i></a>
+          <a href="#"><i class="bx bxl-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="login-section">
+      <div class="form-box login">
+        <form method="POST" action="/">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <h2>Log In</h2>
+          {% with messages = get_flashed_messages(category_filter=["login_error"]) %}
+            {% if messages %}
+              <p class="flash-message">{{ messages[0] }}</p>
+            {% endif %}
+          {% endwith %}
+          <div class="input-box">
+            <span class="icon"><i class="bx bxs-envelope"></i></span>
+            <input type="email" name="email" required />
+            <label>Email</label>
+            {% with messages = get_flashed_messages(category_filter=["email_error"]) %}
+              {% if messages %}
+                <p class="flash-message">{{ messages[0] }}</p>
+              {% endif %}
+            {% endwith %}
+          </div>
+
+          <div class="input-box">
+            <span class="icon toggle-password showHide" data-target="login-password">
+              <i class='bx bxs-show'></i>
+            </span>
+            <input type="password" id="login-password" name="password" required />
+            <label>Password</label>
+            {% with messages = get_flashed_messages(category_filter=["password_error"]) %}
+              {% if messages %}
+                <p class="flash-message">{{ messages[0] }}</p>
+              {% endif %}
+            {% endwith %}
+          </div>
+
+          <button class="btn" name="login">Login</button>
+          <div class="create-account">
+            <p>
+              Create A New Account?
+              <a href="#" class="register-link">Sign Up</a>
+            </p>
+          </div>
+        </form>
+      </div>
+      <div class="form-box register">
+        <form method="POST" action="/">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <h2>Sign Up</h2>
+          {% with messages = get_flashed_messages(category_filter=["register_error"]) %}
+            {% if messages %}
+              <p class="flash-message">{{ messages[0] }}</p>
+            {% endif %}
+          {% endwith %}
+
+          <div class="input-box">
+            <span class="icon"><i class="bx bxs-user"></i></span>
+            <input type="text" name="username" required />
+            <label>Username</label>
+          </div>
+          <div class="input-box">
+            <span class="icon"><i class="bx bxs-envelope"></i></span>
+            <input type="email" name="email" required />
+            <label>Email</label>
+          </div>
+          <div class="input-box">
+            <span class="icon toggle-password showHide" data-target="register-password">
+              <i class='bx bxs-show'></i>
+            </span>
+            <input type="password" id="register-password" name="password" required />
+            <label>Password</label>
+            <p id="password-strength" class="strength-message"></p>
+          </div>
+
+          <div class="input-box">
+            <span class="icon toggle-password showHide" data-target="confirm-password">
+              <i class='bx bxs-show'></i>
+            </span>
+            <input type="password" id="confirm-password" name="confirm_password" required />
+            <label>Confirm Password</label>
+            <p id="confirm-message" class="confirm-message"></p>
+          </div>
+
+          <button class="btn" name="register">Sign Up</button>
+          <div class="create-account">
+            <p>
+              Already Have An Account?
+              <a href="#" class="login-link">Sign In</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- SIGN UP FORM CREATION -->
+
+  <script src="../static/js/index.js"></script>
+</body>
+
+</html>
