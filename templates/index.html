@@ -1,24 +1,30 @@
 {% extends "base.html" %}
 
-{% block title %}CryptographyDB | Welcome{% endblock %}
-{% block body_class %}auth-page{% endblock %}
+{% block title %}IT 412 | Welcome Page{% endblock %}
 
 {% block content %}
-  <main class="auth-shell">
-    <section class="intro-panel" aria-labelledby="welcome-title">
-      <p class="eyebrow">IT 412</p>
-      <h1 id="welcome-title">Information Assurance and Security 2</h1>
-      <p>
-        A Flask and MySQL practice app for password hashing, salting, and peppering.
-      </p>
-      <div class="concept-list" aria-label="Core concepts">
-        <span>Hash</span>
-        <span>Salt</span>
-        <span>Pepper</span>
+  <div class="container auth-container">
+    <div class="item">
+      <h2 class="logo">
+        <i class="bx bxl-codepen bx-spin bx-rotate-90"></i>&nbsp;IT 412
+      </h2>
+      <div class="text-item">
+        <h2>
+          Welcome to, <br /><br /><span>
+            Information Assurance and Security 2
+          </span>
+        </h2>
+        <p>Implementing Hash, Salt, and Pepper on Login and Register page.</p>
+        <div class="social-icon">
+          <a href="#"><i class="bx bxl-facebook"></i></a>
+          <a href="#"><i class="bx bxl-twitter"></i></a>
+          <a href="#"><i class="bx bxl-youtube"></i></a>
+          <a href="#"><i class="bx bxl-instagram"></i></a>
+          <a href="#"><i class="bx bxl-linkedin"></i></a>
+        </div>
       </div>
-    </section>
-
-    <section class="auth-card" aria-label="Authentication forms">
+    </div>
+    <div class="login-section">
       <div class="form-box login">
         <form method="POST" action="/">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
@@ -29,26 +35,27 @@
             {% endif %}
           {% endwith %}
           <div class="input-box">
-            <span class="icon"><i class="bx bxs-envelope" aria-hidden="true"></i></span>
+            <span class="icon"><i class="bx bxs-envelope"></i></span>
             <input type="email" name="email" autocomplete="email" required />
             <label>Email</label>
           </div>
           <div class="input-box">
             <button class="icon toggle-password showHide" type="button" data-target="login-password" aria-label="Show password">
-              <i class="bx bxs-show" aria-hidden="true"></i>
+              <i class="bx bxs-show"></i>
             </button>
             <input type="password" id="login-password" name="password" autocomplete="current-password" required />
             <label>Password</label>
           </div>
           <button class="btn" name="login" type="submit">Login</button>
-          <p class="create-account">
-            Create a new account?
-            <a href="#" class="register-link">Sign up</a>
-          </p>
+          <div class="create-account">
+            <p>
+              Create A New Account?
+              <a href="#" class="register-link">Sign Up</a>
+            </p>
+          </div>
         </form>
       </div>
-
-      <div class="form-box register" aria-hidden="true">
+      <div class="form-box register">
         <form method="POST" action="/">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
           <h2>Sign Up</h2>
@@ -58,38 +65,40 @@
             {% endif %}
           {% endwith %}
           <div class="input-box">
-            <span class="icon"><i class="bx bxs-user" aria-hidden="true"></i></span>
+            <span class="icon"><i class="bx bxs-user"></i></span>
             <input type="text" name="username" autocomplete="username" required />
             <label>Username</label>
           </div>
           <div class="input-box">
-            <span class="icon"><i class="bx bxs-envelope" aria-hidden="true"></i></span>
+            <span class="icon"><i class="bx bxs-envelope"></i></span>
             <input type="email" name="email" autocomplete="email" required />
             <label>Email</label>
           </div>
           <div class="input-box">
             <button class="icon toggle-password showHide" type="button" data-target="register-password" aria-label="Show password">
-              <i class="bx bxs-show" aria-hidden="true"></i>
+              <i class="bx bxs-show"></i>
             </button>
             <input type="password" id="register-password" name="password" autocomplete="new-password" required />
             <label>Password</label>
           </div>
-          <p id="password-strength" class="strength-message" aria-live="polite"></p>
+          <p id="password-strength" class="strength-message"></p>
           <div class="input-box">
             <button class="icon toggle-password showHide" type="button" data-target="confirm-password" aria-label="Show password">
-              <i class="bx bxs-show" aria-hidden="true"></i>
+              <i class="bx bxs-show"></i>
             </button>
             <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required />
             <label>Confirm Password</label>
           </div>
-          <p id="confirm-message" class="confirm-message" aria-live="polite"></p>
+          <p id="confirm-message" class="confirm-message"></p>
           <button class="btn" name="register" type="submit">Sign Up</button>
-          <p class="create-account">
-            Already have an account?
-            <a href="#" class="login-link">Sign in</a>
-          </p>
+          <div class="create-account">
+            <p>
+              Already Have An Account?
+              <a href="#" class="login-link">Sign In</a>
+            </p>
+          </div>
         </form>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 {% endblock %}

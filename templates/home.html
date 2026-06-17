@@ -1,44 +1,42 @@
 {% extends "base.html" %}
 
-{% block title %}CryptographyDB | Home{% endblock %}
-{% block body_class %}app-page{% endblock %}
+{% block title %}IT 412 | Home Page{% endblock %}
 
 {% block content %}
-  <main class="page-shell">
-    <section class="dashboard-grid">
-      <article class="content-panel proof-panel">
-        <p class="eyebrow">Current account</p>
-        <h1>Password Hash Proof</h1>
-        <p>
-          This hash was generated from your password after the hidden pepper was applied.
-          The pepper value is never shown.
-        </p>
-        <div class="table-container">
-          <table class="user-table">
-            <thead>
-              <tr>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Stored Password Hash</th>
-                <th>Pepper Applied</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>{{ current_user["username"] }}</td>
-                <td>{{ current_user["email"] }}</td>
-                <td><code>{{ current_user["password"] }}</code></td>
-                <td>Yes - hidden</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-      <aside class="content-panel form-panel">
+  <div class="container home-container">
+    <div class="item">
+      <h2 class="logo">
+        <i class="bx bxl-codepen bx-spin bx-rotate-90"></i>&nbsp;CryptographyDB
+      </h2>
+      <div class="table-copy">
+        <p>This stored hash belongs to your account only. The hidden pepper is applied before hashing, but the pepper value is never shown.</p>
+      </div>
+      <div class="table-container">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Stored Password Hash</th>
+              <th>Pepper Applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ current_user["username"] }}</td>
+              <td>{{ current_user["email"] }}</td>
+              <td><code>{{ current_user["password"] }}</code></td>
+              <td>Yes - hidden</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="login-section">
+      <div class="form-box login">
         <form method="POST" action="{{ url_for('registerFromHomepage') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-          <h2>Register Demo User</h2>
+          <h2>Register</h2>
           {% with messages = get_flashed_messages(category_filter=["success-reg"]) %}
             {% if messages %}
               <p class="flash-message-reg">{{ messages[0] }}</p>
@@ -50,34 +48,34 @@
             {% endif %}
           {% endwith %}
           <div class="input-box">
-            <span class="icon"><i class="bx bxs-user" aria-hidden="true"></i></span>
+            <span class="icon"><i class="bx bxs-user"></i></span>
             <input type="text" name="username" autocomplete="username" required />
             <label>Username</label>
           </div>
           <div class="input-box">
-            <span class="icon"><i class="bx bxs-envelope" aria-hidden="true"></i></span>
+            <span class="icon"><i class="bx bxs-envelope"></i></span>
             <input type="email" name="email" autocomplete="email" required />
             <label>Email</label>
           </div>
           <div class="input-box">
             <button class="icon toggle-password showHide" type="button" data-target="register-password" aria-label="Show password">
-              <i class="bx bxs-show" aria-hidden="true"></i>
+              <i class="bx bxs-show"></i>
             </button>
             <input type="password" id="register-password" name="password" autocomplete="new-password" required />
             <label>Password</label>
           </div>
-          <p id="password-strength" class="strength-message" aria-live="polite"></p>
+          <p id="password-strength" class="strength-message"></p>
           <div class="input-box">
             <button class="icon toggle-password showHide" type="button" data-target="confirm-password" aria-label="Show password">
-              <i class="bx bxs-show" aria-hidden="true"></i>
+              <i class="bx bxs-show"></i>
             </button>
             <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required />
             <label>Confirm Password</label>
           </div>
-          <p id="confirm-message" class="confirm-message" aria-live="polite"></p>
+          <p id="confirm-message" class="confirm-message"></p>
           <button class="btn" name="register" type="submit">Register</button>
         </form>
-      </aside>
-    </section>
-  </main>
+      </div>
+    </div>
+  </div>
 {% endblock %}

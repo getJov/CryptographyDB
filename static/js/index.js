@@ -1,21 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const authCard = document.querySelector(".auth-card");
+  const loginSection = document.querySelector(".login-section");
   const registerLink = document.querySelector(".register-link");
   const loginLink = document.querySelector(".login-link");
   const loginBox = document.querySelector(".form-box.login");
   const registerBox = document.querySelector(".form-box.register");
 
-  if (authCard && registerLink && loginLink && loginBox && registerBox) {
+  if (loginSection && registerLink && loginLink && loginBox && registerBox) {
     registerLink.addEventListener("click", (event) => {
       event.preventDefault();
-      authCard.classList.add("active");
+      loginSection.classList.add("active");
       loginBox.setAttribute("aria-hidden", "true");
       registerBox.setAttribute("aria-hidden", "false");
     });
 
     loginLink.addEventListener("click", (event) => {
       event.preventDefault();
-      authCard.classList.remove("active");
+      loginSection.classList.remove("active");
       loginBox.setAttribute("aria-hidden", "false");
       registerBox.setAttribute("aria-hidden", "true");
     });

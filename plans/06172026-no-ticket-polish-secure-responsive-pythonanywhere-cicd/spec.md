@@ -128,6 +128,11 @@ Clean and harden the Flask project, make the existing Jinja/CSS UI responsive ac
 **Reason:** The project is hosted on a free PythonAnywhere account, so SSH-based deployment is not available for this pass.
 **Updated Done criteria:** Removed GitHub Actions deployment requirements and added README/manual verification for `git pull`, requirements install, and Web-tab reload.
 
+### Rev 3 — June 17, 2026
+**Change:** Restore the original visual design and limit UI work to responsiveness fixes.
+**Reason:** The responsive UI task overreached by replacing the old design/style. The intended UI scope is preserving the original look while fixing mobile layout, overlapping table content, and login/register responsiveness.
+**Updated Done criteria:** Existing UI responsiveness criterion remains, with explicit visual parity expectation: old background/card/nav/form styling should be preserved except where responsive fixes require small adjustments.
+
 ## Done
 - [ ] `python -m py_compile app.py config.py` passes.
 - [ ] Project can run locally with non-committed environment variables.

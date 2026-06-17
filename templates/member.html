@@ -1,33 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}CryptographyDB | Members{% endblock %}
-{% block body_class %}app-page{% endblock %}
+{% block title %}IT 412 | Members{% endblock %}
 
 {% block content %}
-  <main class="page-shell">
-    <section class="content-panel readable-panel">
-      <p class="eyebrow">Project members</p>
-      <h1>Members</h1>
+  <div class="container page-container">
+    <div class="con">
+      <h2 class="logo">
+        <i class="bx bxl-codepen bx-spin bx-rotate-90"></i>&nbsp;Members
+      </h2>
       <div class="profile-row">
-        <article class="profile">
+        <div class="profile">
           <img src="{{ url_for('static', filename='assets/images/jovani.jpg') }}" alt="Jovanie B. Getalla" class="profile-image" />
-          <h2 class="profile-name">Jovanie B. Getalla</h2>
-          <p class="profile-description">Developer focused on web application implementation.</p>
+          <h3 class="profile-name">Jovanie B. Getalla</h3>
+          <p class="profile-description">A passionate developer with expertise in web applications.</p>
           <div class="contact-links">
-            <a href="#" aria-label="Facebook"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
-            <a href="#" aria-label="Email"><i class="bx bxl-gmail" aria-hidden="true"></i></a>
+            <a href="#"><i class="bx bxl-facebook"></i></a>
+            <a href="#"><i class="bx bxl-gmail"></i></a>
           </div>
-        </article>
-        <article class="profile">
+        </div>
+        <div class="profile">
           <img src="{{ url_for('static', filename='assets/images/eve.jpg') }}" alt="Eve Zaiyeh E. Famor" class="profile-image" />
-          <h2 class="profile-name">Eve Zaiyeh E. Famor</h2>
-          <p class="profile-description">Designer focused on interface clarity and user experience.</p>
+          <h3 class="profile-name">Eve Zaiyeh E. Famor</h3>
+          <p class="profile-description">An experienced designer specializing in UI/UX.</p>
           <div class="contact-links">
-            <a href="#" aria-label="Facebook"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
-            <a href="#" aria-label="Email"><i class="bx bxl-gmail" aria-hidden="true"></i></a>
+            <a href="#"><i class="bx bxl-facebook"></i></a>
+            <a href="#"><i class="bx bxl-gmail"></i></a>
           </div>
-        </article>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 {% endblock %}

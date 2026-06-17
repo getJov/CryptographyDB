@@ -1,39 +1,34 @@
 {% extends "base.html" %}
 
-{% block title %}CryptographyDB | Help{% endblock %}
-{% block body_class %}app-page{% endblock %}
+{% block title %}IT 412 | Help{% endblock %}
 
 {% block content %}
-  <main class="page-shell">
-    <section class="content-panel readable-panel">
-      <p class="eyebrow">Password guidance</p>
-      <h1>Password Strength Criteria</h1>
-      <div class="text-columns">
-        <div>
-          <h2>Weak Passwords</h2>
-          <ul>
-            <li>Shorter than 8 characters.</li>
-            <li>Use common words or simple sequences such as "123456".</li>
-            <li>Lack character variety and are easier to guess.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Medium Passwords</h2>
-          <ul>
-            <li>Usually 8-11 characters long.</li>
-            <li>Include some mix of letters and numbers.</li>
-            <li>Still need stronger length and symbols for this app.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Strong Passwords</h2>
-          <ul>
-            <li>At least 12 characters long.</li>
-            <li>Include lowercase, uppercase, digit, and symbol characters.</li>
-            <li>Avoid personal information and common phrases.</li>
-          </ul>
-        </div>
+  <div class="container page-container">
+    <div class="con">
+      <h2 class="logo">
+        <i class="bx bxl-codepen bx-spin bx-rotate-90"></i>&nbsp;Password Strength Criteria
+      </h2>
+      <div class="cons">
+        <p>When creating secure passwords, it is essential to understand their strength levels:</p>
+        <p><strong>Weak Passwords:</strong></p>
+        <ul>
+          <li>Typically short, fewer than 8 characters.</li>
+          <li>Often use common words or easily guessable sequences.</li>
+          <li>Lack complexity, making them vulnerable to attacks.</li>
+        </ul>
+        <p><strong>Medium Passwords:</strong></p>
+        <ul>
+          <li>Usually 8-11 characters long.</li>
+          <li>Include a mix of uppercase letters, lowercase letters, and numbers but may lack special characters.</li>
+          <li>Still susceptible to dictionary attacks.</li>
+        </ul>
+        <p><strong>Strong Passwords:</strong></p>
+        <ul>
+          <li>Must be at least 12 characters long.</li>
+          <li>Incorporate lowercase letters, uppercase letters, digits, and special characters.</li>
+          <li>Avoid common phrases or easily guessable information.</li>
+        </ul>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 {% endblock %}
